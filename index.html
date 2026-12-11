@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Certificados e Inspeção LTDA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-principal: #0c5f0c;
+            --verde-escuro: #084208;
+            --verde-suave: #bae9ba;
+            --verde-suave-card: #e4f7e4;
+            --fundo-creme: #f4f0ea;
+            --branco: #ffffff;
+            --texto-escuro: #1a241a;
+            --texto-suave: #4a584a;
+            --borda-suave: rgba(12, 95, 12, 0.15);
+            --sombra-card: 0 12px 32px rgba(12, 95, 12, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fundo-creme);
+            color: var(--texto-escuro);
+            font-family: 'Nunito Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navegação Superior */
+        header {
+            background-color: rgba(244, 240, 234, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--borda-suave);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.9rem 5%;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            text-decoration: none;
+            color: var(--texto-escuro);
+        }
+
+        .brand img {
+            height: 54px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text strong {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--verde-principal);
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--texto-escuro);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: color 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--verde-principal);
+        }
+
+        /* Seletor de Idiomas */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--branco);
+            padding: 0.3rem;
+            border-radius: 50px;
+            border: 1px solid var(--borda-suave);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: none;
+            background: transparent;
+            padding: 0.35rem 0.7rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            background-color: var(--fundo-creme);
+            color: var(--verde-principal);
+        }
+
+        .lang-btn.active {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+        }
+
+        .flag-icon {
+            width: 18px;
+            height: 13px;
+            border-radius: 2px;
+            object-fit: cover;
+            display: inline-block;
+            box-shadow: 0 0 1px rgba(0,0,0,0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4.5rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--verde-suave);
+            color: var(--verde-escuro);
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+            font-weight: 800;
+            color: var(--texto-escuro);
+            line-height: 1.12;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            color: var(--verde-principal);
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            color: var(--texto-suave);
+            margin-bottom: 2rem;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 0.95rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            border: 2px solid var(--verde-principal);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--verde-escuro);
+            border-color: var(--verde-escuro);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(12, 95, 12, 0.22);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--verde-principal);
+            padding: 0.95rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid var(--verde-principal);
+            transition: all 0.25s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--verde-suave);
+            color: var(--verde-escuro);
+        }
+
+        .hero-card {
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--sombra-card);
+            border: 1px solid var(--borda-suave);
+            text-align: center;
+        }
+
+        .hero-card img {
+            max-width: 210px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            border-top: 1px solid var(--borda-suave);
+            padding-top: 1.5rem;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--verde-principal);
+            font-weight: 800;
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            color: var(--texto-suave);
+            font-weight: 600;
+        }
+
+        /* Seção Sobre Nós */
+        .sobre {
+            background-color: var(--branco);
+            padding: 5rem 5%;
+            border-top: 1px solid var(--borda-suave);
+            border-bottom: 1px solid var(--borda-suave);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--verde-principal);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--texto-suave);
+            font-size: 1.05rem;
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .sobre-texto p {
+            font-size: 1.05rem;
+            color: var(--texto-escuro);
+            margin-bottom: 1.2rem;
+        }
+
+        .clientes-box {
+            background-color: var(--fundo-creme);
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 5px solid var(--verde-principal);
+        }
+
+        .clientes-box h3 {
+            font-size: 1.15rem;
+            color: var(--verde-principal);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .clientes-lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .clientes-lista li {
+            background: var(--branco);
+            padding: 0.85rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--texto-escuro);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .clientes-lista li::before {
+            content: "✓";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            background-color: var(--verde-suave);
+            color: var(--verde-escuro);
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        /* Seção Nossos Certificados (Mantendo o destaque verde suave #bae9ba) */
+        .certificados {
+            background-color: var(--verde-suave);
+            padding: 5rem 5%;
+        }
+
+        .certificados .section-header h2 {
+            color: var(--verde-escuro);
+        }
+
+        .certificados .section-header p {
+            color: #1f3d1f;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.1rem;
+        }
+
+        .cert-card {
+            background-color: var(--branco);
+            padding: 1.25rem 1.4rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(12, 95, 12, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(12, 95, 12, 0.12);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(12, 95, 12, 0.14);
+        }
+
+        .cert-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background-color: var(--verde-suave-card);
+            color: var(--verde-principal);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .cert-card span {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--texto-escuro);
+            letter-spacing: 0.3px;
+        }
+
+        /* Seção Contato / Ficha de Inscrição */
+        .contato {
+            padding: 5rem 5%;
+            background-color: var(--fundo-creme);
+        }
+
+        .contato-wrapper {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3rem;
+            background-color: var(--branco);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--sombra-card);
+            border: 1px solid var(--borda-suave);
+        }
+
+        .contato-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--verde-principal);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .contato-info p {
+            color: var(--texto-suave);
+            margin-bottom: 1.8rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--verde-principal);
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item span {
+            color: var(--texto-escuro);
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .form-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--texto-escuro);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid #cfd8cf;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            color: var(--texto-escuro);
+            background-color: #faf9f6;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-principal);
+            background-color: var(--branco);
+            box-shadow: 0 0 0 3px rgba(12, 95, 12, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+            margin-top: 0.4rem;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--verde-escuro);
+            transform: translateY(-1px);
+        }
+
+        /* Mensagem de Sucesso após envio */
+        .sucesso-banner {
+            display: none;
+            background-color: var(--verde-suave-card);
+            border: 1.5px solid var(--verde-principal);
+            color: var(--verde-escuro);
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            padding: 3rem 5% 2rem;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.92;
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .hero,
+            .sobre-grid,
+            .contato-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contato-wrapper {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho e Seletor de Idiomas -->
+    <header>
+        <div class="nav-container">
+            <a href="#inicio" class="brand">
+                <img src="logo.png" alt="Agro Certifications & Inspections" onerror="this.style.display='none'">
+                <div class="brand-text">
+                    <strong>AGRO</strong>
+                    <span data-i18n="brandSub">Certificados & Inspeções</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#inicio" data-i18n="navHome">Início</a>
+                <a href="#sobre" data-i18n="navAbout">Sobre Nós</a>
+                <a href="#certificados" data-i18n="navCerts">Nossos Certificados</a>
+                <a href="#contato" data-i18n="navContact">Contato</a>
+            </nav>
+
+            <!-- Botões de Idioma: Português, Inglês e Espanhol -->
+            <div class="lang-switcher" role="group" aria-label="Selecionar idioma">
+                <button type="button" class="lang-btn active" onclick="setLanguage('pt')" id="btn-pt">
+                    <!-- Bandeira Brasil SVG -->
+                    <svg class="flag-icon" viewBox="0 0 640 480"><rect width="640" height="480" fill="#009b3a"/><polygon points="320,40 600,240 320,440 40,240" fill="#fedf00"/><circle cx="320" cy="240" r="105" fill="#002776"/></svg>
+                    PT
+                </button>
+                <button type="button" class="lang-btn" onclick="setLanguage('en')" id="btn-en">
+                    <!-- Bandeira EUA/Inglês SVG -->
+                    <svg class="flag-icon" viewBox="0 0 640 480"><rect width="640" height="480" fill="#bd3d44"/><path d="M0,55h640M0,129h640M0,203h640M0,277h640M0,351h640M0,425h640" stroke="#fff" stroke-width="37"/><rect width="296" height="258" fill="#192f5d"/></svg>
+                    EN
+                </button>
+                <button type="button" class="lang-btn" onclick="setLanguage('es')" id="btn-es">
+                    <!-- Bandeira Espanha SVG -->
+                    <svg class="flag-icon" viewBox="0 0 640 480"><rect width="640" height="480" fill="#aa151b"/><rect y="120" width="640" height="240" fill="#f1bf00"/></svg>
+                    ES
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div>
+            <span class="hero-badge" data-i18n="heroBadge">Conformidade Internacional & Exportação</span>
+            <h1 data-i18n="heroTitle">Excelência em <span>Certificação Agrícola</span> e Inspeção</h1>
+            <p data-i18n="heroDesc">Asseguramos a qualidade, rastreabilidade e conformidade técnica exigidas pelos mercados internacionais para exportadores de café e produtos agrícolas.</p>
+            <div class="hero-actions">
+                <a href="#contato" class="btn-primary" data-i18n="heroBtnContact">Solicitar Contato</a>
+                <a href="#certificados" class="btn-secondary" data-i18n="heroBtnCerts">Ver Certificados</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <img src="logo.png" alt="Logo Agro Certifications & Inspections" onerror="this.style.display='none'">
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <strong>16+</strong>
+                    <span data-i18n="statCerts">Laudos e Certificados</span>
+                </div>
+                <div class="stat-item">
+                    <strong>100%</strong>
+                    <span data-i18n="statNorms">Padrão Exportação</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre Nós -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="aboutTitle">Sobre a Agro Certificadora</h2>
+                <p data-i18n="aboutSubtitle">Sua empresa no lugar certo para operar com segurança no comércio exterior.</p>
+            </div>
+
+            <div class="sobre-grid">
+                <div class="sobre-texto">
+                    <p data-i18n="aboutP1">A <strong>Agro Certificadora</strong> iniciou suas atividades em janeiro de 2024 com foco total em agilidade, rigor técnico e transparência documental para o agronegócio brasileiro.</p>
+                    <p data-i18n="aboutP2">Nosso sistema oferece as melhores soluções para certificação e inspeção de produtos agrícolas, assegurando qualidade sanitária, físico-química e conformidade plena com as normas internacionais de importação.</p>
+                </div>
+
+                <div class="clientes-box">
+                    <h3 data-i18n="clientsTitle">Exportadores que confiam em nosso trabalho:</h3>
+                    <ul class="clientes-lista">
+                        <li>Gardingo Trading</li>
+                        <li>Tristão e Cia</li>
+                        <li data-i18n="client3">Copacafe Alpes (Comércio Exterior)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Nossos Certificados -->
+    <section id="certificados" class="certificados">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="certsTitle">Nossos Certificados e Análises</h2>
+                <p data-i18n="certsSubtitle">Documentação completa e reconhecida internacionalmente para embarques e desembaraço aduaneiro.</p>
+            </div>
+
+            <div class="cert-grid">
+                <div class="cert-card"><div class="cert-icon">01</div><span>PACKING LIST</span></div>
+                <div class="cert-card"><div class="cert-icon">02</div><span>WEIGHT</span></div>
+                <div class="cert-card"><div class="cert-icon">03</div><span>QUALITY</span></div>
+                <div class="cert-card"><div class="cert-icon">04</div><span>HEALTH</span></div>
+                <div class="cert-card"><div class="cert-icon">05</div><span>COFFEE CONDITIONS</span></div>
+                <div class="cert-card"><div class="cert-icon">06</div><span>CHEMICAL ANALYSIS</span></div>
+                <div class="cert-card"><div class="cert-icon">07</div><span>PHYSICAL</span></div>
+                <div class="cert-card"><div class="cert-icon">08</div><span>RADIATION</span></div>
+                <div class="cert-card"><div class="cert-icon">09</div><span>ANALYSIS</span></div>
+                <div class="cert-card"><div class="cert-icon">10</div><span>GENETICAL</span></div>
+                <div class="cert-card"><div class="cert-icon">11</div><span>OCHRATOXINE</span></div>
+                <div class="cert-card"><div class="cert-icon">12</div><span>AFLATOXIN</span></div>
+                <div class="cert-card"><div class="cert-icon">13</div><span>PESTICIDE</span></div>
+                <div class="cert-card"><div class="cert-icon">14</div><span>PACKING DECLARATION</span></div>
+                <div class="cert-card"><div class="cert-icon">15</div><span>INGREDIENT</span></div>
+                <div class="cert-card"><div class="cert-icon">16</div><span>7 POINT</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Ficha de Inscrição / Contato -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <div class="contato-wrapper">
+                <div class="contato-info">
+                    <h2 data-i18n="contactTitle">Quer saber mais? Entre em contato conosco</h2>
+                    <p data-i18n="contactDesc">Preencha a ficha ao lado com seus dados e nossa equipe técnica retornará rapidamente para atender sua demanda de certificação ou inspeção.</p>
+
+                    <div class="info-item">
+                        <strong data-i18n="infoAddressLabel">Endereço</strong>
+                        <span>Rua da Quitanda, 194, Sl 211 - Centro - Rio de Janeiro - RJ, CEP 20091-005</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong data-i18n="infoPhoneLabel">Telefone</strong>
+                        <span>+55 (21) 2084-3614</span>
+                    </div>
+
+                    <div class="info-item">
+                        <strong>CNPJ</strong>
+                        <span>30.232.518/0001-11</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div id="sucesso-msg" class="sucesso-banner" data-i18n="formSuccess">
+                        Obrigado! Seus dados foram enviados com sucesso. Entraremos em contato em breve.
+                    </div>
+
+                    <!-- Formulário Corrigido -->
+                    <form action="https://formsubmit.co/esperanca@esperanca-aduaneira.com.br" method="POST" class="form-box" id="contactForm">
+                        <input type="hidden" name="_subject" value="Novo Contato - Site Agro Certificados">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" id="nextUrl" value="">
+
+                        <div class="form-group">
+                            <label for="nome" data-i18n="labelName">Nome Completo / Empresa</label>
+                            <input type="text" name="Nome" id="nome" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telefone" data-i18n="labelPhone">Telefone / WhatsApp</label>
+                            <input type="tel" name="Telefone" id="telefone" placeholder="(21) 99999-9999" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-i18n="labelEmail">E-mail Corporativo (opcional)</label>
+                            <input type="email" name="Email" id="email" placeholder="seuemail@empresa.com.br">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mensagem" data-i18n="labelMessage">Mensagem / Certificados de Interesse</label>
+                            <textarea id="mensagem" name="Mensagem" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit" data-i18n="btnSend">Enviar Solicitação</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <h3>Agro Certificados e Inspeção LTDA</h3>
+            <p>Rua da Quitanda, 194, Sl 211 - CENTRO - RIO DE JANEIRO - RJ • CEP: 20091-005</p>
+            <p><span data-i18n="footerPhone">Telefone</span>: +55 021 2084 3614 • CNPJ: 30.232.518/0001-11</p>
+            <div class="footer-bottom" data-i18n="footerRights">
+                © 2026 Agro Certificados e Inspeção LTDA. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de Tradução (PT / EN / ES) e Validação do Formulário -->
+    <script>
+        const translations = {
+            pt: {
+                brandSub: "Certificados & Inspeções",
+                navHome: "Início",
+                navAbout: "Sobre Nós",
+                navCerts: "Nossos Certificados",
+                navContact: "Contato",
+                heroBadge: "Conformidade Internacional & Exportação",
+                heroTitle: "Excelência em <span>Certificação Agrícola</span> e Inspeção",
+                heroDesc: "Asseguramos a qualidade, rastreabilidade e conformidade técnica exigidas pelos mercados internacionais para exportadores de café e produtos agrícolas.",
+                heroBtnContact: "Solicitar Contato",
+                heroBtnCerts: "Ver Certificados",
+                statCerts: "Laudos e Certificados",
+                statNorms: "Padrão Exportação",
+                aboutTitle: "Sobre a Agro Certificadora",
+                aboutSubtitle: "Sua empresa no lugar certo para operar com segurança no comércio exterior.",
+                aboutP1: "A <strong>Agro Certificadora</strong> iniciou suas atividades em janeiro de 2024 com foco total em agilidade, rigor técnico e transparência documental para o agronegócio brasileiro.",
+                aboutP2: "Nosso sistema oferece as melhores soluções para certificação e inspeção de produtos agrícolas, assegurando qualidade sanitária, físico-química e conformidade plena com as normas internacionais de importação.",
+                clientsTitle: "Exportadores que confiam em nosso trabalho:",
+                client3: "Copacafe Alpes (Comércio Exterior)",
+                certsTitle: "Nossos Certificados e Análises",
+                certsSubtitle: "Documentação completa e reconhecida internacionalmente para embarques e desembaraço aduaneiro.",
+                contactTitle: "Quer saber mais? Entre em contato conosco",
+                contactDesc: "Preencha a ficha ao lado com seus dados e nossa equipe técnica retornará rapidamente para atender sua demanda de certificação ou inspeção.",
+                infoAddressLabel: "Endereço",
+                infoPhoneLabel: "Telefone",
+                labelName: "Nome Completo / Empresa",
+                labelPhone: "Telefone / WhatsApp",
+                labelEmail: "E-mail Corporativo (opcional)",
+                labelMessage: "Mensagem / Certificados de Interesse",
+                btnSend: "Enviar Solicitação",
+                formSuccess: "Obrigado! Seus dados foram enviados com sucesso. Entraremos em contato em breve.",
+                footerPhone: "Telefone",
+                footerRights: "© 2026 Agro Certificados e Inspeção LTDA. Todos os direitos reservados.",
+                placeholderMsg: "Escreva aqui sua solicitação ou dúvida..."
+            },
+            en: {
+                brandSub: "Certifications & Inspections",
+                navHome: "Home",
+                navAbout: "About Us",
+                navCerts: "Our Certificates",
+                navContact: "Contact",
+                heroBadge: "International Compliance & Export",
+                heroTitle: "Excellence in <span>Agricultural Certification</span> & Inspection",
+                heroDesc: "We ensure the quality, traceability, and technical compliance required by international markets for coffee exporters and agricultural products.",
+                heroBtnContact: "Request Contact",
+                heroBtnCerts: "View Certificates",
+                statCerts: "Reports & Certificates",
+                statNorms: "Export Standard",
+                aboutTitle: "About Agro Certificadora",
+                aboutSubtitle: "Your company in the right place to operate safely in foreign trade.",
+                aboutP1: "<strong>Agro Certificadora</strong> began its operations in January 2024 with a strong focus on agility, technical rigor, and documentary transparency for Brazilian agribusiness.",
+                aboutP2: "Our system provides the best solutions for certification and inspection of agricultural products, ensuring sanitary and physicochemical quality as well as full compliance with international import standards.",
+                clientsTitle: "Exporters who trust our work:",
+                client3: "Copacafe Alpes (Foreign Trade)",
+                certsTitle: "Our Certificates & Analyses",
+                certsSubtitle: "Complete and internationally recognized documentation for shipments and customs clearance.",
+                contactTitle: "Want to know more? Get in touch with us",
+                contactDesc: "Fill out the form with your details and our technical team will get back to you promptly regarding your certification or inspection needs.",
+                infoAddressLabel: "Address",
+                infoPhoneLabel: "Phone",
+                labelName: "Full Name / Company",
+                labelPhone: "Phone / WhatsApp",
+                labelEmail: "Corporate Email (optional)",
+                labelMessage: "Message / Certificates of Interest",
+                btnSend: "Send Request",
+                formSuccess: "Thank you! Your information has been sent successfully. We will contact you shortly.",
+                footerPhone: "Phone",
+                footerRights: "© 2026 Agro Certificados e Inspeção LTDA. All rights reserved.",
+                placeholderMsg: "Write your inquiry or message here..."
+            },
+            es: {
+                brandSub: "Certificaciones e Inspecciones",
+                navHome: "Inicio",
+                navAbout: "Sobre Nosotros",
+                navCerts: "Nuestros Certificados",
+                navContact: "Contacto",
+                heroBadge: "Cumplimiento Internacional y Exportación",
+                heroTitle: "Excelencia en <span>Certificación Agrícola</span> e Inspección",
+                heroDesc: "Aseguramos la calidad, trazabilidad y conformidad técnica exigidas por los mercados internacionales para exportadores de café y productos agrícolas.",
+                heroBtnContact: "Solicitar Contacto",
+                heroBtnCerts: "Ver Certificados",
+                statCerts: "Informes y Certificados",
+                statNorms: "Estándar de Exportación",
+                aboutTitle: "Sobre Agro Certificadora",
+                aboutSubtitle: "Su empresa en el lugar adecuado para operar con seguridad en el comercio exterior.",
+                aboutP1: "<strong>Agro Certificadora</strong> inició sus actividades en enero de 2024 con un enfoque total en agilidad, rigor técnico y transparencia documental para el agronegocio brasileño.",
+                aboutP2: "Nuestro sistema ofrece las mejores soluciones para la certificación e inspección de productos agrícolas, garantizando calidad sanitaria, fisicoquímica y pleno cumplimiento con las normas internacionales de importación.",
+                clientsTitle: "Exportadores que confían en nuestro trabajo:",
+                client3: "Copacafe Alpes (Comercio Exterior)",
+                certsTitle: "Nuestros Certificados y Análisis",
+                certsSubtitle: "Documentación completa y reconocida internacionalmente para embarques y despacho aduanero.",
+                contactTitle: "¿Quiere saber más? Póngase en contacto con nosotros",
+                contactDesc: "Complete la ficha con sus datos y nuestro equipo técnico se comunicará rápidamente para atender su solicitud de certificación o inspección.",
+                infoAddressLabel: "Dirección",
+                infoPhoneLabel: "Teléfono",
+                labelName: "Nombre Completo / Empresa",
+                labelPhone: "Teléfono / WhatsApp",
+                labelEmail: "Correo Corporativo (opcional)",
+                labelMessage: "Mensaje / Certificados de Interés",
+                btnSend: "Enviar Solicitud",
+                formSuccess: "¡Gracias! Sus datos fueron enviados con éxito. Nos pondremos en contacto pronto.",
+                footerPhone: "Teléfono",
+                footerRights: "© 2026 Agro Certificados e Inspeção LTDA. Todos los derechos reservados.",
+                placeholderMsg: "Escriba aquí su consulta o mensaje..."
+            }
+        };
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+            
+            // Atualiza botões ativos
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + lang).classList.add('active');
+
+            // Atualiza textos
+            const dict = translations[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Atualiza placeholder do textarea
+            document.getElementById('mensagem').placeholder = dict.placeholderMsg;
+        }
+
+        // Configura redirecionamento automático após envio para a própria página com ?enviado=1
+        window.addEventListener('DOMContentLoaded', () => {
+            const currentUrl = window.location.href.split('?')[0];
+            document.getElementById('nextUrl').value = currentUrl + '?enviado=1#contato';
+
+            if (window.location.search.includes('enviado=1')) {
+                document.getElementById('sucesso-msg').style.display = 'block';
+            }
+
+            // Máscara flexível de telefone brasileiro (aceita fixo ou celular sem bloquear)
+            const telInput = document.getElementById('telefone');
+            telInput.addEventListener('input', (e) => {
+                let v = e.target.value.replace(/\D/g, '');
+                if (v.length > 11) v = v.slice(0, 11);
+                if (v.length > 6) {
+                    v = v.replace(/^(\d{2})(\d{4,5})(\d{0,4}).*/, '($1) $2-$3');
+                } else if (v.length > 2) {
+                    v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+                } else if (v.length > 0) {
+                    v = v.replace(/^(\d*)/, '($1');
+                }
+                e.target.value = v;
+            });
+
+            // Inicializa placeholder padrão
+            document.getElementById('mensagem').placeholder = translations.pt.placeholderMsg;
+        });
+    </script>
+</body>
+</html>
